@@ -1,0 +1,43 @@
+name: Deploy libercom.ll.land
+
+# Publishes this repository (plain static files, no build step) at https://libercom.ll.land
+# on every push to main, or by hand (Actions -> Run workflow). The deployed commit is in /version.txt.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r index.html styles.css app.js config.js assets CNAME _site/
+          echo "${{ github.sha }}" > _site/version.txt
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

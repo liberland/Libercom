@@ -12,7 +12,7 @@ vm.runInNewContext(CONFIG_SRC, sandbox);
 const CONFIG = sandbox.window.LIBERCOM_CONFIG;
 const G = CONFIG.globalPlan;
 const planUrl = plan => `${G.purchaseUrl}?destination=${plan.destination}&referral=${G.code}`;
-const FREE_URL = `${CONFIG.freeData.url}?referral=${CONFIG.freeData.referral}`;
+const FREE_URL = `${CONFIG.freeData.url}?gift_code=${CONFIG.freeData.giftCode}`;
 
 /** Serve config.js with some fields changed, to test other states. */
 async function withConfig(page, patch) {
@@ -48,6 +48,7 @@ test.describe('configuration', () => {
       const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
       expect(src, file).not.toMatch(/\bLIBERLAND(GLOBAL)?\b/);
       expect(src, file).not.toContain('/my/');
+      expect(src, file).not.toContain(CONFIG.freeData.giftCode);
       expect(src, file).not.toContain('/embed.js');
       expect(src, file).not.toMatch(/64\.99|99\.99/);
       for (const plan of G.plans) expect(src, file).not.toContain(plan.destination);
@@ -109,7 +110,7 @@ test.describe('page', () => {
     await expect(card).toContainText('the same email address you use on liberland.org');
     const cta = card.getByRole('link', { name: 'Claim 1 GB free' });
     await expect(cta).toHaveAttribute('href', FREE_URL);
-    expect(FREE_URL).toBe('https://heyatli.com/my/esims?referral=LIBERLAND');
+    expect(FREE_URL).toBe('https://heyatli.com/my?gift_code=GIFT-5MC0-5K8V');
     await expect(cta).toHaveAttribute('target', '_blank');
     await expect(cta).toHaveAttribute('rel', 'noopener');
     // Nothing personal is collected on this page.

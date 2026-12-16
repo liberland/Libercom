@@ -72,7 +72,7 @@
 
   /* ---- 2. Option 2: free data -------------------------------------------- */
 
-  var freeUrl = free.enabled === true ? withParams(httpsUrl(free.url), [['referral', free.referral]]) : null;
+  var freeUrl = free.enabled === true ? withParams(httpsUrl(free.url), [['gift_code', free.giftCode], ['referral', free.referral]]) : null;
   var freeCard = document.querySelector('[data-free]');
   if (freeCard) freeCard.setAttribute('data-state', freeUrl ? 'available' : 'coming-soon');
   each('[data-free-cta]', function (el) {

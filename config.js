@@ -23,10 +23,11 @@ window.LIBERCOM_CONFIG = {
     // false shows "Coming soon" instead of the button.
     enabled: true,
     dataGb: 1,
-    // Atli's sign-in page ("My eSIMs"). Must be https.
-    url: 'https://heyatli.com/my/esims',
-    // Added as ?referral=… so Atli can attribute the visit to Liberland.
-    referral: 'LIBERLAND'
+    // Atli's account page. Must be https.
+    url: 'https://heyatli.com/my',
+    // Liberland's gift code from Atli, added as ?gift_code=… (link given by Atli, 16 Dec 2026):
+    //   https://heyatli.com/my?gift_code=GIFT-5MC0-5K8V
+    giftCode: 'GIFT-5MC0-5K8V'
   },
 
   // Option 1 — Atli Global Plus. One button per plan, straight to Atli's

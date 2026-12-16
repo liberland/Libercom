@@ -30,8 +30,8 @@ All codes, links and plan ids live in `config.js`. A test fails if one is copied
 | Field | Now | What it controls |
 | --- | --- | --- |
 | `freeData.enabled` | `true` | `false` replaces the button with "Coming soon" |
-| `freeData.url` | `https://heyatli.com/my/esims` | Where "Claim 1 GB free" goes: Atli's sign-in ("My eSIMs") page. Must be https |
-| `freeData.referral` | `LIBERLAND` | Added to that link as `?referral=` |
+| `freeData.url` | `https://heyatli.com/my` | Where "Claim 1 GB free" goes: Atli's account page. Must be https |
+| `freeData.giftCode` | `GIFT-5MC0-5K8V` | Liberland's gift code from Atli, added as `?gift_code=`. The button opens `https://heyatli.com/my?gift_code=GIFT-5MC0-5K8V` |
 | `freeData.dataGb` | `1` | "1 GB" in the heading and button |
 | `globalPlan.purchaseUrl` | `https://heyatli.com/my/purchase` | Atli's checkout |
 | `globalPlan.code` | `LIBERLANDGLOBAL` | Added to each plan button as `&referral=` |
@@ -70,9 +70,9 @@ heyatli.com/esim-global-plus. Run it before editing prices, and after Atli annou
 - **Discount:** on 11 Dec 2026 Atli's checkout, signed in, showed Global Plus 30 GB · 365d at **$52.00** instead of
   $64.99 with `LIBERLANDGLOBAL` applied (screenshot of a real checkout). That is 20% off. The 50 GB price of **$80.00**
   is worked out the same way and has not been seen in checkout yet. Signed out, checkout shows the list price.
-- **Free 1 GB:** `https://heyatli.com/my/esims?referral=LIBERLAND` answers 200 and shows Atli's sign-in. Whether
-  the 1 GB appears after signing in with a liberland.org email could not be tested: that needs a real citizen or
-  e-resident account. Atli has no Liberland-specific page (`/liberland`, `/redeem`, `/claim` and similar are 404).
+- **Free 1 GB:** Atli gave the claim link `https://heyatli.com/my?gift_code=GIFT-5MC0-5K8V` (16 Dec 2026). It answers
+  200 and opens Atli's account page, which takes the code. Whether the 1 GB appears after signing in with a
+  liberland.org email could not be tested: that needs a real citizen or e-resident account.
 
 ## Assets
 
@@ -111,6 +111,5 @@ visa.liberland.org link (see `VISA-INTEGRATION.md`).
 
 ## Still to confirm with Atli
 
-1. Signing in at heyatli.com with a liberland.org email gives citizens and e-residents the 1 GB. Is
-   `/my/esims` the right page to send them to, or do they have a better link?
+1. Signing in through the gift-code link with a liberland.org email gives citizens and e-residents the 1 GB.
 2. Confirm that 50 GB with `LIBERLANDGLOBAL` costs $80.00 at checkout.
